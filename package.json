@@ -4,7 +4,7 @@
   "scripts": {
     "install:all": "cd server && bun install && cd ../client && bun install",
     "build": "cd client && bun install && NEXT_PUBLIC_API_URL= bun run build && rm -rf ../server/public && cp -r out ../server/public && cd ../server && bun install --production",
-    "start": "cd server && PORT=\"${PORT:-3000}\" bun src/index.ts",
-    "dev": "(cd server && PORT=8000 bun run dev) & (cd client && bun run dev) & wait"
+    "start": "cd server && PORT=\"${PORT:-3000}\" bun --env-file=../.env src/index.ts",
+    "dev": "(cd server && PORT=8000 bun --env-file=../.env --watch src/index.ts) & (cd client && bun run dev) & wait"
   }
 }
